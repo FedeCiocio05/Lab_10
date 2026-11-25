@@ -3,12 +3,8 @@ from dataclasses import dataclass
 @dataclass
 class Filiale:
     id: int
-    codice: str
     nome: str
-    citta: str
     provincia: str
-    latitudine: float
-    longitudine: float
 
     def __eq__(self, other):
         return isinstance(other, Filiale) and self.id == other.id
