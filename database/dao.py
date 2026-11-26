@@ -1,5 +1,6 @@
 from database.DB_connect import DBConnect
 from model.filiale import Filiale
+from model.collegamento import Collegamento
 
 class DAO:
     """
@@ -40,7 +41,7 @@ class DAO:
             cnx.close()
 
     def get_collegamenti(self, soglia):
-        #metodo per recuperare gli archi
+        #metodo per recuperare gli archi filtrati con soglia
 
         cnx = DBConnect.get_connection()
 
@@ -51,17 +52,24 @@ class DAO:
 
         try:
             query = """
-                        SELECT 
+                        SELECT LEAST(id_filiale_origine, id_filiale_destinazione) AS id_A,
+                               GREATEST(id_filiale_origine, id_filiale_destinazione) AS id_B,
+                               AVG(importo) AS val_medio
+                        FROM bonifico
+                        GROUP BY id_A, id_B
+                        HAVING AVG(importo) >= %s
                     """
 
             cursor.execute(query, (soglia,))
 
-            x = {}
+            lista_collegamenti = []
 
             for riga in cursor:
-                pass
+                collegamento = Collegamento(
 
-            return x
+                )
+
+            return lista_collegamenti
 
         finally:
             cursor.close()
