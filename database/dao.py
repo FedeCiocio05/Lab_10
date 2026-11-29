@@ -56,6 +56,7 @@ class DAO:
                                GREATEST(id_filiale_origine, id_filiale_destinazione) AS id_B,
                                AVG(importo) AS val_medio
                         FROM bonifico
+                        WHERE id_filiale_origine <> id_filiale_destinazione
                         GROUP BY id_A, id_B
                         HAVING AVG(importo) >= %s
                     """
@@ -65,9 +66,8 @@ class DAO:
             lista_collegamenti = []
 
             for riga in cursor:
-                collegamento = Collegamento(
-
-                )
+                collegamento = Collegamento(riga["id_A"], riga["id_B"], riga["val_medio"])
+                lista_collegamenti.append(collegamento)
 
             return lista_collegamenti
 

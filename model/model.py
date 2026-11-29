@@ -12,6 +12,10 @@ class Model:
         Costruisce il grafo (self.G) inserendo tutte le Filiali (i nodi) presenti e filtrando i Collegamenti con
         importo medio per bonifico >= threshold (euro)
         """
+
+        self.G = nx.Graph() #grafo non orientato [nx.DiGraph --> grafo orientato]
+        nodi = self.dao.get_filiali()
+        archi = self.dao.get_collegamenti(threshold)
         # TODO
 
     def get_num_edges(self):
